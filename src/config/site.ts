@@ -29,21 +29,21 @@ export * from "./gallery";
 export const SITE: SiteInfo = {
   name: "GRUPO TTDS",
   url: "https://grupottds.com",
-  title: "GRUPO TTDS | Hospitalidad Nocturna & Alta Gastronomía",
+  title: "Grupo TTDS | Tío Toro y Dragon Soul en Normandía, Bogotá",
   description:
-    "Grupo TTDS reúne los conceptos gastronómicos y nocturnos más cautivadores: Tío Toro y Dragon Soul. Cocina de autor, mixología y atmósfera editorial en Bogotá.",
+    "Tío Toro, hamburguesas artesanales, y Dragon Soul, sushi y cocina asiática. Dos restaurantes del Grupo TTDS en Normandía, Bogotá. Reserva por WhatsApp.",
   keywords: [
     "Grupo TTDS",
     "Tío Toro",
     "Dragon Soul",
     "Normandía Bogotá",
-    "Restaurantes de lujo Bogotá",
-    "Hamburguesas Artesanales",
-    "Sushi Bar",
-    "Lounge Nocturno",
+    "Restaurantes en Normandía",
+    "Hamburguesas artesanales Bogotá",
+    "Sushi Bogotá",
+    "Comida asiática Bogotá",
   ],
   ogDescription:
-    "Tío Toro & Dragon Soul. Conceptos de alta cocina y vida nocturna con estética editorial.",
+    "Tío Toro, hamburguesas artesanales, y Dragon Soul, sushi y cocina asiática, en Normandía, Bogotá.",
   locale: "es_CO",
   themeColor: "#050505",
 };
