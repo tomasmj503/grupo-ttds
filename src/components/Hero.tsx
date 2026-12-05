@@ -67,7 +67,7 @@ export function Hero() {
 
       {/* Logos de los menús al borde inferior, lado a lado: dejan libre el centro para el video.
           Con más de dos restaurantes, pasan a una segunda fila. */}
-      <div className="absolute inset-x-0 bottom-[124px] sm:bottom-[140px] z-30 pointer-events-auto flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 px-5">
+      <div className="absolute inset-x-0 bottom-[68px] sm:bottom-[72px] z-30 pointer-events-auto flex flex-row flex-wrap items-center justify-center gap-5 sm:gap-12 px-4">
         {BRAND_ORDER.map((brandId) => (
           <a
             key={brandId}
