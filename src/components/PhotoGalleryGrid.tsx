@@ -51,6 +51,8 @@ function distribute(entries: GalleryEntry[], columnCount: number): GalleryEntry[
 
 const TILE_CLASSES = "w-full overflow-hidden rounded-xl sm:rounded-2xl bg-[#0C0C0C]";
 const TILE_SIZES = "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px";
+/** Zoom ligero al pasar el mouse (o al tocar en celular) */
+const TILE_ZOOM = "transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105";
 
 /** Video con portada: no se descarga hasta que se pulsa play */
 function GalleryVideoTile({ video }: { video: GalleryVideo }) {
@@ -84,7 +86,7 @@ function GalleryVideoTile({ video }: { video: GalleryVideo }) {
             alt={video.alt}
             fill
             sizes={TILE_SIZES}
-            className="object-cover"
+            className={`object-cover ${TILE_ZOOM}`}
           />
           <span className="absolute inset-0 flex items-center justify-center">
             <span className="w-16 h-16 rounded-full bg-black/50 backdrop-blur-sm border border-white/80 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-colors duration-300">
@@ -134,7 +136,7 @@ export function PhotoGalleryGrid({ photos, videos = [], heading }: PhotoGalleryG
               fill
               sizes={TILE_SIZES}
               style={{ objectPosition: photo.focus }}
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className={`object-cover ${TILE_ZOOM}`}
             />
           </span>
         ) : (
@@ -145,7 +147,7 @@ export function PhotoGalleryGrid({ photos, videos = [], heading }: PhotoGalleryG
             width={photo.width}
             height={photo.height}
             sizes={TILE_SIZES}
-            className="w-full h-auto transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className={`w-full h-auto ${TILE_ZOOM}`}
           />
         )}
       </button>
