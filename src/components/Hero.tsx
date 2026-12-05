@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import { BRAND_ORDER, BRANDS, HERO } from "@/config/site";
 import { BrandWordmark } from "./BrandWordmark";
 
@@ -28,17 +29,30 @@ export function Hero() {
   return (
     <section className="relative h-[100svh] w-full overflow-hidden">
       {HERO.videoUrl ? (
-        <video
-          src={HERO.videoUrl}
-          poster={HERO.imageUrl}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-          aria-hidden="true"
-        />
+        <>
+          {/* El video es vertical: en pantallas horizontales se muestra completo en el centro
+              y los lados se rellenan con su portada difuminada (en vertical llena la pantalla).
+              Si llega un video horizontal, basta con cambiar HERO.videoUrl. */}
+          <Image
+            src={HERO.imageUrl}
+            alt=""
+            fill
+            sizes="100vw"
+            className="hidden landscape:block object-cover z-0 pointer-events-none scale-110 blur-2xl brightness-50"
+            aria-hidden="true"
+          />
+          <video
+            src={HERO.videoUrl}
+            poster={HERO.imageUrl}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="absolute inset-0 w-full h-full object-cover landscape:object-contain z-0 pointer-events-none"
+            aria-hidden="true"
+          />
+        </>
       ) : (
         <img
           src={HERO.imageUrl}

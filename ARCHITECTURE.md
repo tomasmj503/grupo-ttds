@@ -28,7 +28,7 @@ Todas las páginas comparten Navbar, Footer y modal de reservas a través de `Si
 ## 2. Sistema visual
 
 - **Paleta (blanco y negro, sin dorados):** fondo `#050505`, superficies `#0C0C0C`, texto `#F5F5F0`, texto secundario `#9A9A95`. Los botones principales son blancos; el color lo ponen las fotos y los logos.
-- **Tipografías** (cargadas con `next/font` en `src/app/layout.tsx`): **Plus Jakarta Sans** (`font-sans`, todo el sitio) y **Cormorant Garamond** (`font-serif`: título del modal de reservas, nombre del grupo en el menú móvil y logo del grupo).
+- **Tipografías** (cargadas con `next/font` en `src/app/layout.tsx`): **Plus Jakarta Sans** (`font-sans`, todo el sitio) y **Cormorant Garamond** (`font-serif`: título del modal de reservas, nombre del grupo en el menú móvil).
 - **Formas:** esquinas redondeadas en tarjetas y fotos (12 a 16 px).
 - **Sin textos sobre las fotos:** ni pies de foto ni rótulos en el carrusel, las galerías o el visor (solo el contador `03 / 22`). El `alt` de cada foto existe solo para accesibilidad.
 - **Animaciones de entrada** (`animate-in`, `fade-in`, `zoom-in-95`): definidas a mano en `src/app/globals.css`; se desactivan si el sistema pide menos movimiento.
@@ -58,7 +58,7 @@ src/
 │  ├─ Footer.tsx                 Pie de página
 │  ├─ HomeLink.tsx               Enlace al inicio que sube hasta arriba
 │  ├─ BrandWordmark.tsx          Logo de un restaurante
-│  └─ BrandLogos.tsx             Logo del grupo (de texto) e íconos de redes
+│  └─ BrandLogos.tsx             Logo del grupo (imagen) e íconos de redes
 └─ config/                       TODOS los datos (ver sección 4)
    ├─ site.ts                    Punto de entrada: datos del grupo + re-exporta todo
    ├─ types.ts                   Tipos
@@ -128,9 +128,9 @@ Se escribe con `defineBrand({ ... })`. Campos:
 | Menú | Abre el menú de Canva en otra pestaña |
 | Galería | Va a `/<restaurante>/galeria` |
 | Reserva | Abre WhatsApp con el mensaje del restaurante |
-| Redes sociales | La misma tarjeta muestra Instagram, TikTok y Facebook (si existe) |
+| Redes sociales | La misma tarjeta muestra Instagram, TikTok, Facebook (si existe) y Reseñas de Google |
 | Historia | Muestra `history.text` o un texto provisional |
-| Ubicación | La misma tarjeta muestra Google Maps, Waze y Reseñas |
+| Ubicación | La misma tarjeta muestra Google Maps y Waze |
 
 ---
 
@@ -161,11 +161,11 @@ Con eso el restaurante aparece solo en la barra de navegación, el hero, el carr
 ## 6. Usar la plantilla para otro grupo
 
 1. **Copiar el proyecto** (plantilla de GitHub o clonar y apuntar a un repositorio nuevo).
-2. **Datos del grupo** en `src/config/site.ts`: `SITE`, `GROUP_INFO` (incluido el texto del logo), `HERO` y `SPECIAL_EVENTS`. Ahí están el WhatsApp y los textos de contacto.
+2. **Datos del grupo** en `src/config/site.ts`: `SITE`, `GROUP_INFO`, `HERO` y `SPECIAL_EVENTS`. Ahí están el WhatsApp y los textos de contacto.
 3. **Restaurantes:** borrar `src/config/brands/tio-toro.ts` y `dragon-soul.ts` (y sus carpetas en `public/images/`, `public/logos/` y `public/videos/`), crear los nuevos como en la sección 5 y dejar `brands/index.ts` con la lista nueva.
 4. **Imágenes del grupo:** foto de eventos en `public/images/eventos/` (y su referencia en `SPECIAL_EVENTS`), y el ícono del sitio en `src/app/favicon.ico`.
-5. **Hero:** una foto propia en `public/` (o `videoUrl`). Si ya no se usa la de stock, quitar el host `images.unsplash.com` de `next.config.ts`.
-6. **Logo del grupo:** hoy es de texto (`GROUP_INFO.logo`). Si el grupo tiene un logo oficial, se reemplaza el componente `GroupLogo` en `BrandLogos.tsx` por una imagen.
+5. **Hero:** una foto propia en `public/` (o `videoUrl` con su portada en `imageUrl`). Si se usa una imagen externa, agregar su host en `images.remotePatterns` de `next.config.ts`.
+6. **Logo del grupo:** `public/logos/grupo-ttds.png` (blanco, fondo transparente, recortado al contorno), usado por `GroupLogo` en `BrandLogos.tsx`. Al cambiarlo, guardar con nombre nuevo y actualizar ruta y proporciones ahí.
 7. **Dominio y despliegue:** crear el proyecto en Vercel conectado al repositorio nuevo y poner la dirección real en `SITE.url`.
 8. **Identidad visual (opcional):** la paleta y las fuentes están escritas directamente en las clases de Tailwind y en `layout.tsx`; para cambiarlas hay que buscar y reemplazar (`#050505`, `#0C0C0C`, `#F5F5F0`, `#9A9A95`).
 9. **Revisar los textos fijos en español** de los componentes («Ver menú», «Reservaciones», «Pqrs»…), y los textos de las tarjetas del menú en `define-brand.ts`, si el nuevo sitio va en otro idioma o necesita otro tono.
@@ -184,13 +184,15 @@ Con eso el restaurante aparece solo en la barra de navegación, el hero, el carr
 
 **Reordenar una galería** → mover las líneas de `photos`. El carrusel conserva ese mismo orden dentro de cada restaurante.
 
-**Cambiar la foto de una tarjeta del menú** → `navCardPhotos` del restaurante (número de archivo y `position`; `positionMobile` si en móvil debe encuadrarse distinto).
+**Cambiar la foto de una tarjeta del menú** → `navCardPhotos` del restaurante (número de archivo y `position`; `positionMobile` si en móvil debe encuadrarse distinto). Las tarjetas son anchas y bajas: escoger fotos cuyo motivo quepa entero en una franja horizontal; los motivos altos (una copa, un letrero) quedan cortados.
+
+**Foto que debe verse entera en la galería** → `fullFrame: true` en su línea de `photos` (se salta el recorte 4:5; útil para motivos altos).
 
 **Cambiar el video** → comprimir el nuevo, guardarlo con nombre nuevo y actualizar `video`.
 
 **Foto de la sección de eventos o del hero** → `SPECIAL_EVENTS` o `HERO` en `site.ts`. **Usar siempre un nombre de archivo nuevo** al reemplazar una imagen (sección 8).
 
-**Usar un video en el hero** → `videoUrl` en `HERO`: se reproduce en bucle y sin sonido, con la foto como portada.
+**Usar un video en el hero** → `videoUrl` en `HERO`: se reproduce en bucle y sin sonido, con la foto como portada. Hoy es un video vertical: en pantallas horizontales se ve completo en el centro, con su portada difuminada a los lados (provisional, hasta tener un video horizontal). Todo el sitio va **sin sonido**: los videos se guardan sin pista de audio.
 
 **Textos de la tarjeta Historia** → `history.text` y `history.tagline` del restaurante.
 
@@ -208,6 +210,8 @@ Con eso el restaurante aparece solo en la barra de navegación, el hero, el carr
 
 **Video.** `scripts/compress-video.sh` lo deja en 720 px de ancho, H.264, sin metadatos y listo para reproducirse mientras carga (un video de 25 MB quedó en 2,7 MB). En la galería se muestra la portada con un botón de play y el archivo solo se descarga cuando alguien lo reproduce. Requiere `ffmpeg`.
 
+**Video del hero.** `public/videos/home-video.mp4`: 1080 px de ancho, H.264, sin audio, 4 MB. El original venía del iPhone en HDR (HEVC 10 bits, HLG); se convirtió a color normal (SDR) con `zscale` + `tonemap` de ffmpeg, porque sin esa conversión se ve lavado en la mayoría de pantallas. La portada es su primer cuadro.
+
 ---
 
 ## 9. Cómo se comportan las partes principales
@@ -223,6 +227,8 @@ Con eso el restaurante aparece solo en la barra de navegación, el hero, el carr
 **Galerías.** Móvil (menos de 768 px): una foto por fila en 4:5, con el aire de Tao (10 % de margen, 28 px entre fotos). Tablet: 2 columnas. Escritorio (1024 px o más): 3 columnas, con cada elemento puesto en la columna más corta para que terminen casi a la misma altura. Los videos van de primeros.
 
 **Footer.** Restaurantes, Galería (la mezclada), Reservas, Contáctanos y PQRS. Los logos de los restaurantes llevan a su Instagram. El logo del grupo lleva al inicio y sube hasta arriba, igual que el de la barra superior.
+
+**Enlaces de WhatsApp.** Todos usan `WhatsAppLink` (o `useWhatsAppTarget`): en computador abren en pestaña nueva; en celular, en la misma pestaña, para que el teléfono abra la app directamente y al volver el sitio siga donde estaba (con pestaña nueva, Safari del iPhone dejaba la página de WhatsApp abierta y "atrás" llevaba a otra página).
 
 **Eventos.** Texto sobre fondo negro y, a su lado, la foto (en móvil, la foto va arriba). El botón abre WhatsApp con el mensaje de cotización.
 
@@ -241,12 +247,10 @@ npm run build       # compilación de producción, la misma del despliegue
 ## 11. Pendientes y deuda conocida
 
 **Contenido provisional del sitio de Grupo TTDS**
-- La **foto de fondo del hero** (`HERO`) es de stock (Unsplash), no de los restaurantes. Es la única imagen ajena que queda. Reemplazar por una propia o por un video.
 - La **foto de eventos** son las lámparas del salón de Dragon Soul; se cambiará cuando haya una foto de un evento real.
-- El **logo del grupo** es de texto provisional (`GROUP_INFO.logo`); no hay logo oficial.
 - La tarjeta **Historia** muestra un texto provisional (falta `history.text`).
 - **Dragon Soul no tiene Facebook**; el botón no aparece, y así debe quedar.
-- La galería de **Tío Toro en escritorio** deja un hueco del alto de una foto al final de una columna: con 6 fotos y un video en 3 columnas no se puede cuadrar exacto. Decidido dejarlo así por ahora.
+- La galería de **Tío Toro en escritorio** deja un hueco del alto de una foto al final de una columna: con 8 fotos y un video en 3 columnas no se puede cuadrar exacto. Decidido dejarlo así por ahora.
 
 **Limpieza posible**
 - El hero usa una etiqueta `<img>` normal (uno de los 2 avisos de lint); pasarlo a `next/image` mejora la carga. El otro aviso es del botón «Restaurantes» del footer, que navega con `window.location` en vez del router de Next.

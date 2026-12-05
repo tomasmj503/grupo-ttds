@@ -8,7 +8,7 @@ El estilo toma como referencia [Tao Group](https://taogroup.com): fondo negro, m
 
 - **Home** (`/`): portada con un botón de logo por restaurante que abre su menú (Canva), carrusel de fotos que se mueve solo, sección de eventos privados y footer.
 - **Galerías**: una por restaurante (`/<restaurante>/galeria`) y una mezclada (`/galeria`). Aceptan fotos y video.
-- **Menú desplegable** por restaurante: Menú, Galería, Reserva (WhatsApp), Redes sociales, Historia y Ubicación (Google Maps, Waze y reseñas).
+- **Menú desplegable** por restaurante: Menú, Galería, Reserva (WhatsApp), Redes sociales (con las reseñas de Google), Historia y Ubicación (Google Maps y Waze).
 - **Reservas** por WhatsApp con el mensaje ya escrito para cada restaurante.
 - **Scripts** para preparar fotos y videos nuevos (`scripts/`).
 

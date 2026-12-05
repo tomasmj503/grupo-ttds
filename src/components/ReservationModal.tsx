@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight } from "lucide-react";
 import { BRAND_ORDER, BRANDS, GROUP_INFO, getWhatsAppUrl } from "@/config/site";
 import { BrandWordmark } from "./BrandWordmark";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 interface ReservationModalProps {
   isOpen: boolean;
@@ -86,11 +87,9 @@ export function ReservationModal({ isOpen, onClose }: ReservationModalProps) {
             <div className="space-y-4 text-left">
               {/* Una opción por restaurante: abre WhatsApp con su mensaje de reserva */}
               {BRAND_ORDER.map((brandId) => (
-                <a
+                <WhatsAppLink
                   key={brandId}
                   href={getWhatsAppUrl(GROUP_INFO.whatsappNumber, BRANDS[brandId].whatsappReserveText)}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   onClick={onClose}
                   className="group relative block p-5 sm:p-6 bg-white/[0.02] border border-white/10 hover:border-white/70 transition-all duration-500 rounded-none overflow-hidden"
                 >
@@ -105,7 +104,7 @@ export function ReservationModal({ isOpen, onClose }: ReservationModalProps) {
                       <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-0.5" />
                     </div>
                   </div>
-                </a>
+                </WhatsAppLink>
               ))}
             </div>
           </motion.div>

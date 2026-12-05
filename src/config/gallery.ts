@@ -21,6 +21,7 @@ function toGalleryPhoto(brand: BrandConfig, photo: BrandPhoto): GalleryPhoto {
     width,
     height,
     focus: photo.focus ?? DEFAULT_PHOTO_FOCUS,
+    fullFrame: photo.fullFrame ?? false,
   };
 }
 
@@ -32,8 +33,10 @@ export function getBrandGallery(brandId: BrandKey): GalleryPhoto[] {
 
 /**
  * Mezcla varias listas repartiendo de forma pareja los elementos de cada una:
- * la lista más corta se coloca primero, a intervalos regulares; la siguiente ocupa los
- * huecos que queden, también espaciada, y la más larga rellena el resto.
+ * la lista más corta se coloca primero, a intervalos regulares y centrada (no ocupa la primera
+ * posición: así la mezcla abre con la lista más larga y no con la del video, que suele ser la
+ * más corta); la siguiente ocupa los huecos que queden, también espaciada, y la más larga
+ * rellena el resto.
  * Con dos restaurantes, los de uno quedan repartidos entre los del otro sin juntarse.
  * El orden dentro de cada lista se conserva.
  */
@@ -55,7 +58,7 @@ function interleave<T>(groups: T[][]): T[] {
 
     const used = new Set<number>();
     group.forEach((item, index) => {
-      const freeIndex = Math.round((index * freeSlots.length) / group.length);
+      const freeIndex = Math.floor(((index + 0.5) * freeSlots.length) / group.length);
       slots[freeSlots[freeIndex]] = item;
       used.add(freeIndex);
     });
@@ -96,12 +99,14 @@ export const HOME_MARQUEE_GALLERY: MarqueeGalleryItem[] = marqueePhotos.map((pho
 
 /**
  * Galería que mezcla todos los restaurantes (página /galeria): las fotos del carrusel
- * y, al final, las que no van en el carrusel.
+ * y, al final, las que no van en el carrusel (también mezcladas).
  */
 export const MIXED_GALLERY: GalleryPhoto[] = [
   ...marqueePhotos,
-  ...BRAND_LIST.flatMap((brand) =>
-    brand.photos.filter((photo) => photo.carousel === false).map((photo) => toGalleryPhoto(brand, photo))
+  ...interleave(
+    BRAND_LIST.map((brand) =>
+      brand.photos.filter((photo) => photo.carousel === false).map((photo) => toGalleryPhoto(brand, photo))
+    )
   ),
 ];
 

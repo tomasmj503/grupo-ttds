@@ -55,16 +55,15 @@ export const GROUP_INFO: GroupInfo = {
   whatsappNumber: "573115329393",
   contactMessage: "Hola Grupo TTDS, quisiera solicitar información.",
   pqrsMessage: "Hola Grupo TTDS, deseo radicar una PQRS.",
-  logo: { mark: "TTDS", subtitle: "GRUPO" },
 };
 
 /** Fondo del hero del inicio. Con `videoUrl` reproduce un video en bucle en lugar de la foto. */
 export const HERO: HeroConfig = {
-  // Foto de stock provisional: reemplazar por una propia (en public/) o por un video
-  imageUrl:
-    "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1920&q=85",
-  imageAlt:
-    "Gastronomía asiática nocturna — bowl de sopa de fideos (ramen) en ambiente íntimo",
+  // Portada del video (primer cuadro): se ve mientras el video carga
+  imageUrl: "/videos/home-video-poster.jpg",
+  imageAlt: "Recorrido por Tío Toro y Dragon Soul",
+  // Recorrido por los dos restaurantes, vertical, sin audio (4 MB)
+  videoUrl: "/videos/home-video.mp4",
 };
 
 export const SPECIAL_EVENTS: SpecialEventsConfig = {

@@ -22,27 +22,30 @@ export const tioToro = defineBrand({
 
   // Foto de cada tarjeta del menú desplegable (todas con la hamburguesa a la vista)
   navCardPhotos: {
-    menu: { file: 2, position: "center 100%" },
-    galeria: { file: 6, position: "center 100%" },
-    reserva: { file: 4, position: "center 100%" },
-    redes: { file: 5, position: "center 100%" },
-    historia: { file: 3, position: "center 100%" },
-    ubicacion: { file: 1, position: "center 100%" },
+    menu: { file: 7, position: "center 62%" },
+    galeria: { file: 14, position: "center 90%" },
+    reserva: { file: 11, position: "center 90%" },
+    redes: { file: 12, position: "center 90%" },
+    historia: { file: 13, position: "center 90%" },
+    ubicacion: { file: 10, position: "center 45%" },
   },
 
-  // Todas las fotos, en el orden de su galería
+  // Todas las fotos, en el orden de su galería.
+  // carousel: false = solo en las galerías, no en el carrusel del home.
   photos: [
-    { file: 1, alt: "Hamburguesa doble con tocineta y queso - Tío Toro", focus: "center 90%" },
-    { file: 2, alt: "Hamburguesa doble con queso cheddar fundido - Tío Toro", focus: "center 90%" },
-    { file: 3, alt: "Hamburguesa con queso en ambiente nocturno - Tío Toro", focus: "center 90%" },
-    { file: 4, alt: "Armando una hamburguesa con tocineta y queso - Tío Toro", focus: "center 90%" },
-    { file: 5, alt: "Hamburguesa con huevo y queso - Tío Toro", focus: "center 90%" },
-    { file: 6, alt: "Hamburguesa con huevo servida en plato esmaltado - Tío Toro", focus: "center 90%" },
+    { file: 7, alt: "Hamburguesa con tocineta y queso frente al letrero de Tío Toro", focus: "center 70%", size: [1018, 1800] },
+    { file: 8, alt: "Hamburguesa doble con tocineta y queso - Tío Toro", focus: "center 90%" },
+    { file: 9, alt: "Hamburguesa doble con queso cheddar fundido - Tío Toro", focus: "center 90%" },
+    { file: 10, alt: "Hamburguesa con queso y papas fritas en el salón de Tío Toro", focus: "center 60%", size: [1179, 1571] },
+    { file: 11, alt: "Armando una hamburguesa con tocineta y queso - Tío Toro", focus: "center 90%" },
+    { file: 12, alt: "Hamburguesa con huevo y queso - Tío Toro", focus: "center 90%" },
+    { file: 13, alt: "Hamburguesa con queso en ambiente nocturno - Tío Toro", focus: "center 90%", carousel: false },
+    { file: 14, alt: "Hamburguesa con huevo servida en plato esmaltado - Tío Toro", focus: "center 90%" },
   ],
 
   // Video de la galería: así se arma una hamburguesa
   video: {
-    src: "/videos/tio-toro-video.mp4",
+    src: "/videos/tio-toro-video-sin-audio.mp4",
     poster: "/videos/tio-toro-video-poster.jpg",
     width: 720,
     height: 1280,

@@ -11,6 +11,7 @@ import {
 import { GroupLogo } from "./BrandLogos";
 import { BrandWordmark } from "./BrandWordmark";
 import { HomeLink } from "./HomeLink";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 interface FooterProps {
   onOpenReservation?: () => void;
@@ -87,24 +88,14 @@ export function Footer({
           </button>
 
           {/* 4. Contáctanos */}
-          <a
-            href={contactUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClassName}
-          >
+          <WhatsAppLink href={contactUrl} className={linkClassName}>
             Contáctanos
-          </a>
+          </WhatsAppLink>
 
           {/* 5. PQRS */}
-          <a
-            href={pqrsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClassName}
-          >
+          <WhatsAppLink href={pqrsUrl} className={linkClassName}>
             Pqrs
-          </a>
+          </WhatsAppLink>
         </nav>
 
         {/* Línea elegante debajo de PQRS */}

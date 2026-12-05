@@ -49,6 +49,8 @@ export interface BrandPhoto {
   size?: [width: number, height: number];
   /** false = no sale en el carrusel del home, solo en las galerías */
   carousel?: boolean;
+  /** true = en las galerías se muestra entera, en su proporción, sin el recorte 4:5 (motivos altos) */
+  fullFrame?: boolean;
 }
 
 export interface BrandLogo {
@@ -124,6 +126,8 @@ export interface GalleryPhoto {
   height: number;
   /** Encuadre del recorte 4:5 (solo fotos verticales) */
   focus: string;
+  /** Mostrar entera, sin recorte */
+  fullFrame: boolean;
 }
 
 export interface MarqueeGalleryItem {
@@ -158,8 +162,6 @@ export interface GroupInfo {
   whatsappNumber: string;
   contactMessage: string;
   pqrsMessage: string;
-  /** Logo del grupo: dos líneas de texto (palabra grande y subtítulo) */
-  logo: { mark: string; subtitle: string };
 }
 
 export interface HeroConfig {

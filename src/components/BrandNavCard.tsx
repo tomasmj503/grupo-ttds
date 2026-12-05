@@ -10,6 +10,7 @@ import {
   type BrandNavCard as BrandNavCardData,
 } from "@/config/site";
 import { InstagramIcon, TikTokIcon, FacebookIcon, WazeIcon } from "./BrandLogos";
+import { isWhatsAppUrl, useWhatsAppTarget } from "./useWhatsAppTarget";
 
 export type BrandNavCardVariant = "desktop" | "mobile";
 
@@ -34,6 +35,7 @@ function CardFace({
   variant,
 }: Pick<BrandNavCardProps, "brand" | "card" | "variant">) {
   const copy = card[variant];
+  const sizes = variant === "desktop" ? "420px" : "(max-width: 768px) 100vw, 420px";
 
   return (
     <>
@@ -41,7 +43,7 @@ function CardFace({
         src={card.imageUrl}
         alt={`${card.title} ${brand.name}`}
         fill
-        sizes={variant === "desktop" ? "420px" : "(max-width: 768px) 100vw, 420px"}
+        sizes={sizes}
         style={{
           objectPosition:
             (variant === "mobile" && card.imagePositionMobile) || card.imagePosition || "center",
@@ -79,14 +81,17 @@ function CardFace({
 const SOCIAL_LINK_CLASSES =
   "w-12 h-12 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors";
 
+type OverlayLink = { label: string; href?: string; Icon: React.ComponentType<{ className?: string }> };
+
 function SocialOverlay({ brand, onClose }: { brand: BrandConfig; onClose: () => void }) {
-  const networks = [
+  const links: OverlayLink[] = [
     { label: "Instagram", href: brand.instagramUrl, Icon: InstagramIcon },
     { label: "TikTok", href: brand.tiktokUrl, Icon: TikTokIcon },
     { label: "Facebook", href: brand.facebookUrl, Icon: FacebookIcon },
-  ].filter((network): network is { label: string; href: string; Icon: typeof InstagramIcon } =>
-    Boolean(network.href)
-  );
+    // Opiniones de Google del local
+    { label: "Reseñas", href: brand.googleReviewsUrl, Icon: Star },
+  ];
+  const networks = links.filter((link): link is OverlayLink & { href: string } => Boolean(link.href));
 
   return (
     <div className="absolute inset-0 z-30 bg-neutral-950/95 backdrop-blur-md flex flex-col items-center justify-center gap-5 p-5 text-center cursor-default">
@@ -126,7 +131,6 @@ function LocationOverlay({ brand, onClose }: { brand: BrandConfig; onClose: () =
   const options = [
     { label: "Google Maps", href: brand.googleMapsUrl, Icon: MapPin },
     { label: "Waze", href: brand.wazeUrl, Icon: WazeIcon },
-    { label: "Reseñas", href: brand.googleReviewsUrl, Icon: Star },
   ];
 
   return (
@@ -186,6 +190,7 @@ function HistoryOverlay({ brand, onClose }: { brand: BrandConfig; onClose: () =>
 
 export function BrandNavCard({ brand, card, variant, onNavigate }: BrandNavCardProps) {
   const [overlayOpen, setOverlayOpen] = useState(false);
+  const whatsAppTarget = useWhatsAppTarget();
   const action = getBrandNavCardAction(brand, card.id);
   const face = <CardFace brand={brand} card={card} variant={variant} />;
 
@@ -201,7 +206,8 @@ export function BrandNavCard({ brand, card, variant, onNavigate }: BrandNavCardP
     return (
       <a
         href={action.href}
-        target="_blank"
+        // Reserva (WhatsApp) en el celular se abre en la misma pestaña; el menú de Canva, siempre en otra
+        target={isWhatsAppUrl(action.href) ? whatsAppTarget : "_blank"}
         rel="noopener noreferrer"
         onClick={onNavigate}
         className={WRAPPER_CLASSES[variant]}

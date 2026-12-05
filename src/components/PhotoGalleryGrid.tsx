@@ -19,11 +19,16 @@ type GalleryEntry =
   /** photoIndex: posición entre las fotos (el video no cuenta), para abrir el visor en la foto correcta */
   | { kind: "photo"; photo: GalleryPhoto; photoIndex: number };
 
-/** Altura relativa al ancho de la columna que ocupa cada elemento (las fotos verticales se ven en 4:5) */
+/** Las fotos verticales se recortan en 4:5, salvo las marcadas fullFrame (se ven enteras) */
+function isCropped(photo: GalleryPhoto): boolean {
+  return photo.height > photo.width && !photo.fullFrame;
+}
+
+/** Altura relativa al ancho de la columna que ocupa cada elemento */
 function relativeHeight(entry: GalleryEntry): number {
   if (entry.kind === "video") return entry.video.height / entry.video.width;
   const { width, height } = entry.photo;
-  return height > width ? 5 / 4 : height / width;
+  return isCropped(entry.photo) ? 5 / 4 : height / width;
 }
 
 /**
@@ -120,7 +125,7 @@ export function PhotoGalleryGrid({ photos, videos = [], heading }: PhotoGalleryG
         className={`group block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${TILE_CLASSES}`}
         aria-label={`${photo.alt} - Ver en pantalla completa`}
       >
-        {photo.height > photo.width ? (
+        {isCropped(photo) ? (
           // Foto vertical: se muestra en 4:5 (como Tao), no en 2:3
           <span className="relative block w-full aspect-[4/5]">
             <Image
@@ -133,7 +138,7 @@ export function PhotoGalleryGrid({ photos, videos = [], heading }: PhotoGalleryG
             />
           </span>
         ) : (
-          // Foto horizontal: conserva su proporción
+          // Foto horizontal (o marcada fullFrame): conserva su proporción
           <Image
             src={photo.imageUrl}
             alt={photo.alt}

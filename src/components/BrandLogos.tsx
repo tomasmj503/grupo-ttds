@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { GROUP_INFO } from "@/config/site";
 
 interface LogoProps {
@@ -7,46 +8,22 @@ interface LogoProps {
 }
 
 /**
- * Logo del grupo, hecho con texto: una palabra grande (GROUP_INFO.logo.mark) en Cormorant Garamond
- * y un subtítulo sutil debajo (GROUP_INFO.logo.subtitle). Blanco puro, sin dorados.
- * Provisional: si el grupo tiene un logo oficial, se reemplaza este componente por una imagen.
+ * Logo oficial del grupo ("GRUPO / TTDS"): PNG blanco con fondo transparente,
+ * recortado al contorno (public/logos/grupo-ttds.png, 908x358).
+ * La altura la da className (p. ej. "h-10 w-auto").
  */
 export function GroupLogo({
   className = "h-10 w-auto shrink-0",
 }: LogoProps) {
   return (
-    <span
-      className={`inline-flex flex-col items-center leading-none select-none ${className}`}
-      aria-label={GROUP_INFO.displayName}
-    >
-      {/* Palabra principal — tipografía editorial Cormorant */}
-      <span
-        style={{
-          fontFamily: "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
-          fontWeight: 500,
-          fontSize: "1.35rem",
-          letterSpacing: "0.14em",
-          color: "#FFFFFF",
-          lineHeight: 1,
-        }}
-      >
-        {GROUP_INFO.logo.mark}
-      </span>
-      {/* GRUPO — subtítulo muy sutil */}
-      <span
-        style={{
-          fontFamily: "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif",
-          fontWeight: 400,
-          fontSize: "10px",
-          letterSpacing: "0.28em",
-          color: "#FFFFFF",
-          lineHeight: 1,
-          marginTop: "3px",
-        }}
-      >
-        {GROUP_INFO.logo.subtitle}
-      </span>
-    </span>
+    <Image
+      src="/logos/grupo-ttds.png"
+      alt={GROUP_INFO.displayName}
+      width={908}
+      height={358}
+      loading="eager"
+      className={`select-none ${className}`}
+    />
   );
 }
 

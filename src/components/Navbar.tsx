@@ -6,6 +6,7 @@ import { GroupLogo } from "./BrandLogos";
 import { BrandNavCard } from "./BrandNavCard";
 import { HomeLink } from "./HomeLink";
 import { BRAND_ORDER, BRANDS, GROUP_INFO, getWhatsAppUrl, type BrandKey } from "@/config/site";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 interface NavbarProps {
   onOpenReservation?: () => void;
@@ -292,20 +293,18 @@ export function Navbar({
                 >
                   <div className="flex flex-col">
                     {BRAND_ORDER.map((brandKey) => (
-                      <a
+                      <WhatsAppLink
                         key={brandKey}
                         href={getWhatsAppUrl(
                           GROUP_INFO.whatsappNumber,
                           BRANDS[brandKey].whatsappReserveText
                         )}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         role="menuitem"
                         onClick={() => setIsReservationOpen(false)}
                         className="px-4 py-2.5 text-sm font-medium text-[#F5F5F0] hover:text-white hover:bg-white/5 transition-colors text-left"
                       >
                         {BRANDS[brandKey].name}
-                      </a>
+                      </WhatsAppLink>
                     ))}
                   </div>
                 </div>
