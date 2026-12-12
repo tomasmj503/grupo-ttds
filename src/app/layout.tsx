@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import { GROUP_INFO, SITE } from "@/config/site";
 import "./globals.css";
+
+// Google Tag Manager (mide visitas en Google Analytics). Va en el layout raíz: carga una sola vez en todas las páginas.
+const GTM_ID = "GTM-KPCC7MCT";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -48,6 +52,10 @@ export default function RootLayout({
       className={`${cormorant.variable} ${jakarta.variable} bg-[#050505] text-[#F5F5F0] antialiased selection:bg-[#F5F5F0] selection:text-[#050505]`}
     >
       <body className="min-h-screen bg-[#050505] text-[#F5F5F0] font-sans overflow-x-hidden">
+        <Script id="gtm" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}
+        </Script>
+        <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
         {children}
       </body>
     </html>
