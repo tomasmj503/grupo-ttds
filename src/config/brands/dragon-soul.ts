@@ -11,7 +11,7 @@ export const dragonSoul = defineBrand({
   locationLabel: "Normandía, Bogotá",
   logo: { src: "/logos/dragon-soul.svg", width: 344, height: 165 },
   // Enlace de VISTA de Canva (los canva.link cortos redirigen al editor)
-  menuUrl: "https://www.canva.com/design/DAGsIjI-nY8/zWSS-138yvWEIDUidsKRUA/view#2",
+  menuUrl: "https://www.canva.com/design/DAGy6HyaE-w/myBaimYe9SMr3u1tD7-bjQ/view",
   whatsappReserveText: "Hola, deseo hacer una reservación para Dragon Soul",
   googlePlaceId: "ChIJPZgtQgCbP44RbTocJKH2akk",
   coordinates: { latitude: 4.6694404, longitude: -74.104773 },
