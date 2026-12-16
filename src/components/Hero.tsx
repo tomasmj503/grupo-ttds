@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { BRAND_ORDER, BRANDS, HERO } from "@/config/site";
@@ -19,6 +19,38 @@ const BUTTON_LABEL_CLASSES =
  * y un botón con el logo de cada restaurante que abre su menú.
  */
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // En iPhone, Safari pausa el video al cambiar de pestaña, bloquear la pantalla,
+  // volver con "atrás" o con el modo de ahorro de batería, y no lo reanuda solo.
+  // Aquí lo volvemos a poner en marcha en cada uno de esos casos.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const resume = () => {
+      if (document.visibilityState === "visible" && video.paused) {
+        video.muted = true;
+        video.play().catch(() => {});
+      }
+    };
+    resume();
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("pageshow", resume);
+    window.addEventListener("focus", resume);
+    video.addEventListener("pause", resume);
+    video.addEventListener("stalled", resume);
+    // Con ahorro de batería, iOS solo deja reproducir después de que la persona toca la pantalla
+    document.addEventListener("touchstart", resume, { passive: true });
+    return () => {
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("pageshow", resume);
+      window.removeEventListener("focus", resume);
+      video.removeEventListener("pause", resume);
+      video.removeEventListener("stalled", resume);
+      document.removeEventListener("touchstart", resume);
+    };
+  }, []);
+
   const scrollToGallery = () => {
     const gallerySection = document.getElementById("galeria-editorial");
     if (gallerySection) {
@@ -42,6 +74,7 @@ export function Hero() {
             aria-hidden="true"
           />
           <video
+            ref={videoRef}
             src={HERO.videoUrl}
             poster={HERO.imageUrl}
             autoPlay
