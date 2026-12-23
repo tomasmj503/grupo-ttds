@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
+import ConteoMesa from "@/components/ConteoMesa";
 import { GROUP_INFO, SITE } from "@/config/site";
 import "./globals.css";
 
@@ -56,6 +57,7 @@ export default function RootLayout({
           {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}
         </Script>
         <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
+        <ConteoMesa />
         {children}
       </body>
     </html>
