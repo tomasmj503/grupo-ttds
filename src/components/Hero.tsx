@@ -120,6 +120,7 @@ export function Hero() {
         </div>
 
         {/* Club de visitas: mismo vidrio que los menús, más bajo y con borde más tenue para no competir con la carta */}
+        {CLUB.activo && (
         <a
           href={CLUB.url}
           className="group pointer-events-auto w-[calc(2*clamp(130px,42vw,152px)+clamp(12px,5vw,20px))] max-w-full sm:w-[528px] min-h-[52px] rounded-2xl bg-black/45 hover:bg-black/60 border border-white/35 hover:border-white backdrop-blur-sm transition-all duration-300 flex items-center gap-3 px-4 py-2"
@@ -131,6 +132,7 @@ export function Hero() {
           </span>
           <ChevronRight className="w-4 h-4 shrink-0 text-white/70 group-hover:text-white transition-colors" aria-hidden="true" />
         </a>
+        )}
       </div>
 
       {/* Botón discreto con ChevronDown centrado abajo */}

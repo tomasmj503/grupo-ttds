@@ -60,6 +60,8 @@ export const GROUP_INFO: GroupInfo = {
 /** Fondo del hero del inicio. Con `videoUrl` reproduce un video en bucle en lugar de la foto. */
 /** Club de visitas (visitas.jutilabs.com): quien ya está ve sus visitas; quien no, cómo unirse en la caja. */
 export const CLUB = {
+  // Interruptor: en false no aparece en ninguna parte de la web. Pasar a true el día del lanzamiento.
+  activo: false as boolean,
   url: "https://visitas.jutilabs.com/g/ttds",
   titulo: "Club TTDS: gana premios",
   detalle: "Únete o mira tus visitas",

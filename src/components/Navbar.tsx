@@ -271,9 +271,11 @@ export function Navbar({
                   </div>
                 );
               })}
+              {CLUB.activo && (
               <a href={CLUB.url} className="text-sm font-medium tracking-wide text-neutral-300 hover:text-white transition-colors">
                 {CLUB.menu}
               </a>
+              )}
             </nav>
 
             <div className="relative" ref={reservationDropdownRef}>
@@ -408,6 +410,7 @@ export function Navbar({
               );
             })}
 
+            {CLUB.activo && (
             <a
               href={CLUB.url}
               className="w-full flex items-center justify-between py-4 text-base font-normal text-white/90 hover:text-white transition-colors border-b border-white/10"
@@ -416,6 +419,7 @@ export function Navbar({
               {CLUB.menu}
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </a>
+            )}
 
             {/* Botón píldora Reservaciones — abre el modal para elegir restaurante */}
             <div className="pt-6">
