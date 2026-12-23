@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronRight, Gift } from "lucide-react";
 import Image from "next/image";
-import { BRAND_ORDER, BRANDS, HERO } from "@/config/site";
+import { BRAND_ORDER, BRANDS, CLUB, HERO } from "@/config/site";
 import { BrandWordmark } from "./BrandWordmark";
 
 // Botón de vidrio con el logo del restaurante y la etiqueta "Ver menú".
@@ -100,7 +100,8 @@ export function Hero() {
 
       {/* Logos de los menús al borde inferior, lado a lado: dejan libre el centro para el video.
           Con más de dos restaurantes, pasan a una segunda fila. */}
-      <div className="absolute inset-x-0 bottom-[68px] sm:bottom-[72px] z-30 pointer-events-auto flex flex-row flex-wrap items-center justify-center gap-5 sm:gap-12 px-4">
+      <div className="absolute inset-x-0 bottom-[68px] sm:bottom-[72px] z-30 pointer-events-auto flex flex-col items-center gap-3 sm:gap-4 px-4">
+        <div className="flex flex-row flex-wrap items-center justify-center gap-[clamp(12px,5vw,20px)] sm:gap-12">
         {BRAND_ORDER.map((brandId) => (
           <a
             key={brandId}
@@ -116,6 +117,20 @@ export function Hero() {
             <span className={BUTTON_LABEL_CLASSES}>Ver menú</span>
           </a>
         ))}
+        </div>
+
+        {/* Club de visitas: mismo vidrio que los menús, más bajo y con borde más tenue para no competir con la carta */}
+        <a
+          href={CLUB.url}
+          className="group pointer-events-auto w-[calc(2*clamp(130px,42vw,152px)+clamp(12px,5vw,20px))] max-w-full sm:w-[528px] min-h-[52px] rounded-2xl bg-black/45 hover:bg-black/60 border border-white/35 hover:border-white backdrop-blur-sm transition-all duration-300 flex items-center gap-3 px-4 py-2"
+        >
+          <Gift className="w-5 h-5 shrink-0 text-white/90" strokeWidth={1.5} aria-hidden="true" />
+          <span className="flex-1 min-w-0 leading-tight">
+            <span className="block text-[13px] sm:text-sm font-medium text-white">{CLUB.titulo}</span>
+            <span className="block text-[11px] sm:text-xs text-white/75">{CLUB.detalle}</span>
+          </span>
+          <ChevronRight className="w-4 h-4 shrink-0 text-white/70 group-hover:text-white transition-colors" aria-hidden="true" />
+        </a>
       </div>
 
       {/* Botón discreto con ChevronDown centrado abajo */}

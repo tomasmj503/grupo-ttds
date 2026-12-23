@@ -5,7 +5,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { GroupLogo } from "./BrandLogos";
 import { BrandNavCard } from "./BrandNavCard";
 import { HomeLink } from "./HomeLink";
-import { BRAND_ORDER, BRANDS, GROUP_INFO, getWhatsAppUrl, type BrandKey } from "@/config/site";
+import { BRAND_ORDER, BRANDS, CLUB, GROUP_INFO, getWhatsAppUrl, type BrandKey } from "@/config/site";
 import { WhatsAppLink } from "./WhatsAppLink";
 
 interface NavbarProps {
@@ -271,6 +271,9 @@ export function Navbar({
                   </div>
                 );
               })}
+              <a href={CLUB.url} className="text-sm font-medium tracking-wide text-neutral-300 hover:text-white transition-colors">
+                {CLUB.menu}
+              </a>
             </nav>
 
             <div className="relative" ref={reservationDropdownRef}>
@@ -404,6 +407,15 @@ export function Navbar({
                 </div>
               );
             })}
+
+            <a
+              href={CLUB.url}
+              className="w-full flex items-center justify-between py-4 text-base font-normal text-white/90 hover:text-white transition-colors border-b border-white/10"
+              style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
+            >
+              {CLUB.menu}
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </a>
 
             {/* Botón píldora Reservaciones — abre el modal para elegir restaurante */}
             <div className="pt-6">

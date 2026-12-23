@@ -58,6 +58,14 @@ export const GROUP_INFO: GroupInfo = {
 };
 
 /** Fondo del hero del inicio. Con `videoUrl` reproduce un video en bucle en lugar de la foto. */
+/** Club de visitas (visitas.jutilabs.com): quien ya está ve sus visitas; quien no, cómo unirse en la caja. */
+export const CLUB = {
+  url: "https://visitas.jutilabs.com/g/ttds",
+  titulo: "Club TTDS: gana premios",
+  detalle: "Únete o mira tus visitas",
+  menu: "Mis visitas y premios",
+};
+
 export const HERO: HeroConfig = {
   // Portada del video (primer cuadro): se ve mientras el video carga
   imageUrl: "/videos/home-video-poster.jpg",
