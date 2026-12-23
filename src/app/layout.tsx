@@ -28,7 +28,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Miniatura al compartir el link: src/app/opengraph-image.png (1200×630). Todo va dentro del cuadro central
+// porque Instagram y WhatsApp recortan los lados. Fondo oscuro obligatorio: el logo es blanco.
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.grupottds.com"),
   title: SITE.title,
   description: SITE.description,
   keywords: SITE.keywords,
@@ -40,6 +43,7 @@ export const metadata: Metadata = {
     locale: SITE.locale,
     type: "website",
   },
+  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.ogDescription },
 };
 
 export default function RootLayout({
