@@ -61,7 +61,7 @@ export const GROUP_INFO: GroupInfo = {
 /** Club de visitas (visitas.jutilabs.com): quien ya está ve sus visitas; quien no, cómo unirse en la caja. */
 export const CLUB = {
   // Interruptor: en false no aparece en ninguna parte de la web. Pasar a true el día del lanzamiento.
-  activo: false as boolean,
+  activo: true as boolean,
   url: "https://visitas.jutilabs.com/g/ttds",
   titulo: "Club TTDS: gana premios",
   detalle: "Únete o mira tus visitas",
